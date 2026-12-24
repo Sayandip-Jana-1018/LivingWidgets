@@ -86,7 +86,7 @@ const GREY = { day: pal("3E4A5A 6E7B8A A9B3BD FFF3C2 C9D0D7 8D97A2 3E4A56 6E7884
   night: pal("141B28 222B3A 37414F F4EED2 4A5462 343D4A 121822 222A36 2A3442 0E141C 9AA4B0 4A4E56 383C44 0A0E14 5A5E66 34282A FFD27A 080B10 0A0E14 5C6A7A F2EFE8 121A1E 1C282E") };
 const DIM = { clear: 0, partly: 0.1, showers: 0.3, cloud: 0.5, fog: 0.5, drizzle: 0.55, snow: 0.45, sleet: 0.6, heavysnow: 0.6, rain: 0.65, heavy: 0.75, storm: 0.85, hail: 0.85 };
 const WARM = { day: 0.12, golden: 0.5, dusk: 0.4, dawn: 0.45, night: 0.04 };
-const LAMP = "#FFD27A", RAIN = "#C3DDF5", BOLT = "#FFF6C8", WET = "#9CC9F2", BEACON = "#FF6B5B";
+const LAMP = "#FFD27A", RAIN = "#FFC9A3", BOLT = "#FFF6C8", WET = "#FFE3CF", BEACON = "#FF6B5B";   // rain in pale orange, no blue
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
 const mix = (a, b, t) => "#" + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t).toString(16).padStart(2, "0")).join("");
 // MORE COLOUR: every tone of the scene a little more saturated, and the ground of the words a deep, glowing version of the sky that turns toward violet.
@@ -99,8 +99,14 @@ const vivid = (c, k = 1.3) => { const [h, s, l] = hslOf(c); return s < 0.06 ? c 
 const VIVID = p => Object.fromEntries(Object.entries(p).map(([key, c]) => [key, key === "ink" ? c : vivid(c)]));
 const deep = (c, turn = 0) => { const [h0, s0, l0] = hslOf(c), h = (h0 + turn + 360) % 360, s = s0 < 0.06 ? s0 : Math.min(1, s0 * 1.2 + 0.1); let l = Math.max(l0, 0.2), o = fromHsl(h, s, l);
   while (l > 0.04 && lumOf(o) > 0.1) { l -= 0.02; o = fromHsl(h, s, l); } return o; };   // rich and dark, so that white words read on it
-const glow = c => { const h = hslOf(c)[0]; return { linear: [deep(c), deep(c, clamp(((290 - h + 540) % 360) - 180, -50, 50))], from: "top", to: "bottom" }; };
-for (const key in PH) PH[key] = VIVID(PH[key]);
+const glow = c => ({ linear: [c, mix(c, "#000000", 0.5)], from: "top", to: "bottom" });   // black panels: the tone of the scene's sky, falling to black
+// BLACK AND ONE BRIGHT COLOUR: each tone of the scene becomes a shade of ACCENT by its lightness, on near-black; the sky and the ground of the words go to black.
+const ACCENT = "#FF7A2F", BASE = "#060505", LIGHT = "#FFE2CC", SKYKEYS = new Set(["top", "mid", "low", "ground", "dark"]), GAIN = { sun: 1, glint: 1, win: 1, cloud: 0.62, shade: 0.5 };
+const DUO = p => Object.fromEntries(Object.entries(p).map(([key, c]) => { if (key === "ink") return [key, "#FFF8EC"]; const L = Math.sqrt(lumOf(c));
+  if (SKYKEYS.has(key)) return [key, mix(BASE, ACCENT, Math.min(0.09, L * 0.11))];
+  const t = 0.05 + Math.min(1, L ** 1.3) * (GAIN[key] ?? 0.78) * 0.95; return [key, t <= 0.85 ? mix(BASE, ACCENT, t / 0.85) : mix(ACCENT, LIGHT, (t - 0.85) / 0.15 * 0.5)]; }));
+for (const key in PH) PH[key] = DUO(PH[key]);
+for (const key in GREY) GREY[key] = DUO(GREY[key]);
 const SNOWY = new Set(["snow", "heavysnow"]), WETS = new Set(["drizzle", "rain", "heavy", "showers", "storm", "hail", "sleet"]);
 const paletteOf = v => { const dark = v.phase === "night" || v.phase === "dusk", a = PH[v.phase], g = GREY[dark ? "night" : "day"], t = DIM[v.type] * 0.7;   // clouds grey the colours less, so they stay bright
   const P = Object.fromEntries(KEYS.map(key => [key, key === "sun" || key === "ink" ? a[key] : mix(a[key], g[key], t)]));
@@ -338,7 +344,7 @@ widget = {
     const page = (bg, ...kids) => VStack({ ...root, containerBackground: typeof bg === "string" ? { linear: [bg, bg] } : bg, fullBleed: true, padding: 0, spacing: 0, align: "leading" }, kids);
     const muted = (x, font, o) => t(x, font, "regular", { color: P.ink + "A0", ...o }), refresh = round("arrow-clockwise", "Refresh", "refresh", {});
     const L = ctx.units?.temperature === "fahrenheit" ? "F" : "C", hot = (size, o = {}) => t((v && v.h.temp != null ? Math.round(v.h.temp) : "-") + "°" + L, size, "bold", { contentTransition: "numericText", accentable: true, fixedSize: true, ...o });
-    const MX = W - Math.round(W * 0.4), MCOL = { align: "leading", spacing: 0, padding: { top: 20, leading: 12, trailing: 20, bottom: 16 }, ...FULL, frameAlign: "topLeading" };   // medium: the scene takes 60%, the facts 40%, the mirror of the clock
+    const MX = W - Math.round(W * 0.45), MCOL = { align: "leading", spacing: 0, padding: { top: 20, leading: 12, trailing: 20, bottom: 16 }, ...FULL, frameAlign: "topLeading" };   // medium: the scene takes 60%, the facts 40%, the mirror of the clock
     if (!v) {   // before the first load: the scene on a calm day, and what it waits for
       const head = VStack({ align: "leading", spacing: 2, ...LEFT }, second("Weather", 15), t(ctx.state.err ? "Location off" : "Finding you", 17, "semibold", LEFT));
       if (f === "small") return page(P.top, VStack({ padding: { top: 20, horizontal: 20 }, ...FULL, frameAlign: "topLeading" }, head), scene(W, 56, s, P, kind));
@@ -354,11 +360,11 @@ widget = {
     const next = round("caret-right", "Later", "step", { by: 1 }, { hidden: v.i >= v.last, color: P.ink, background: P.ink + "1F", cornerRadius: 16 });
     const place = second(v.place, 15, { minScale: 0.87, ...LEFT }), sky = t(word(v.h.code) + ((v.h.wind ?? 0) >= 38 ? ", windy" : ""), 15, "semibold", { minScale: 0.8, ...LEFT });
     if (f === "small") return page(P.top, VStack({ align: "leading", spacing: 4, padding: { top: 20, horizontal: 20 }, ...FULL, frameAlign: "topLeading" }, VStack({ align: "leading", spacing: 2, ...LEFT }, place, hot(34)), t(word(v.h.code), 15, "semibold", { minScale: 0.8, ...LEFT })), scene(W, 56, s, P, kind));   // small: the word alone, so "windy" never cuts it short
-    const back = v.i === v.nowI ? null : Button({ action: "now" }, Icon("arrow-counter-clockwise", { label: "Back to now", font: 17, color: P.ink, width: 32, height: 32, background: mix(P.ground, P.ink, 0.12), cornerRadius: 16 }));   // resets to the weather now, when another hour is shown
-    if (f === "medium") return page(glow(P.top), HStack({ spacing: 0, ...FULL }, ZStack({ width: MX, height: H }, scene(MX, H, s, P, kind), VStack({ align: "trailing", padding: { bottom: 16, trailing: 12 }, ...FULL }, Spacer({ minLength: 0 }), back)), VStack(MCOL,   // the top line names the place, or the hour shown when it is not now
-      v.i === v.nowI ? second(v.place, 15, { minScale: 0.7, ...LEFT }) : t(lab, 15, "semibold", { color: P.sun, minScale: 0.7, ...LEFT }), hot(48, { fixedSize: false, minScale: 0.6, ...LEFT }),
-      t(word(v.h.code), 15, "semibold", { color: P.sun, minScale: 0.7, ...LEFT }), Spacer({ minLength: 0 }),
-      HStack({ spacing: 8 }, prev, next))));
+    const back = Button({ action: "now", hidden: v.i === v.nowI }, Icon("arrow-counter-clockwise", { label: "Back to now", font: 17, color: P.ink, width: 32, height: 32, background: mix(P.ground, P.ink, 0.12), cornerRadius: 16 }));   // resets to the weather now, when another hour is shown
+    if (f === "medium") return page(glow(P.top), HStack({ spacing: 0, ...FULL }, scene(MX, H, s, P, kind), VStack(MCOL,   // the top line names the place, or the hour shown when it is not now; the day's high and low are the layer small has not
+      v.i === v.nowI ? second(v.place, 15, { minScale: 0.87, ...LEFT }) : t(lab, 15, "semibold", { color: P.sun, minScale: 0.87, ...LEFT }), hot(34, { fixedSize: false, minScale: 0.6, ...LEFT }),
+      t(word(v.h.code), 15, "semibold", { color: P.sun, minScale: 0.87, ...LEFT }), muted("H " + deg(v.hi) + "  L " + deg(v.lo), 15, { monospacedDigit: true, lineLimit: 1, minScale: 0.87, ...LEFT }), Spacer({ minLength: 0 }),
+      HStack({ spacing: 8 }, prev, next, back))));
     // Large and extra large: the sky band of words, the scene, then the day's hours as bars with the shown hour marked. Extra large adds the 3 days as keys.
     const nd = v.w.days[Math.floor(v.i / 24) + 1], sunLine = v.t < v.rise ? "Sunrise " + clock(v.rise) : v.t < v.set ? "Sunset " + clock(v.set) : "Sunrise " + clock(nd?.rise ?? v.rise + 864e5);
     const TH = xl ? 108 : 84, top = HStack({ align: "center", spacing: 12, padding: { horizontal: 20 }, height: TH, maxWidth: "infinity", background: P.top }, VStack({ align: "leading", spacing: 8, ...LEFT }, place, sky, xl ? second(sunLine, 13) : null), hot(48));

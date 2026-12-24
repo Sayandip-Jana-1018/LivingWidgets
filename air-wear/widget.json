@@ -1,0 +1,36 @@
+{
+ "skill": "e73a1e9e.c1126a11",
+ "harness": "1.1",
+ "name": "Air & Wear",
+ "prompt": "What to wear for the weather and the air quality outside, drawn as a garment on a hanger.",
+ "look": {
+  "level": 3,
+  "style": "Outfit on a hanger",
+  "idea": "What to wear now, and if the air needs a mask",
+  "hero": "The garment to wear, drawn on its hanger, with the feels-like temperature",
+  "archetype": "picture",
+  "palette": "neon on black: a near-black ground, neon green hero and garment outline on a dark green cut, a lime sun or moon, mint text, a green mist for poor air, neon AQI band colours; no pink, no blue",
+  "type": "rounded"
+ },
+ "hosts": [
+  "api.open-meteo.com",
+  "air-quality-api.open-meteo.com",
+  "geocoding-api.open-meteo.com"
+ ],
+ "location": true,
+ "input": true,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 60
+  },
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 60
+  }
+ ]
+}

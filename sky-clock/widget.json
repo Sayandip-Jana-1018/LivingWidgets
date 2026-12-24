@@ -1,15 +1,15 @@
 {
- "skill": "e73a1e9e.8f1204b6",
+ "skill": "e73a1e9e.b80f50b8",
  "harness": "1.3",
  "name": "Sky Clock",
- "prompt": "A beautiful aesthetic clock for my home screen widget, in a similar style to my weather widget, very much colourful and looking very beautiful, the best possible design",
+ "prompt": "A clock with a landscape whose sky follows the real sun, in black and sunflower gold.",
  "look": {
   "level": 4,
   "style": "Sky clock",
   "idea": "The time, over a sky in the colours of now",
   "hero": "The live time on the sky",
   "archetype": "picture",
-  "palette": "a detailed flat illustration (seaside, mountain lake, city or countryside) whose sky blends through 8 colour moods of the day: before dawn, pink dawn, morning, blue day, golden hour, magenta sunset, violet dusk, starry night; white ink, a warm sun",
+  "palette": "black and sunflower gold: the scene drawn in shades of gold on near-black, a bright gold sun or moon and lit windows, warm white digits, the same in both modes",
   "type": "rounded"
  },
  "hosts": [],

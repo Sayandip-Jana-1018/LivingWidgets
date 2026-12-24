@@ -1,86 +1,120 @@
 # Living Widgets
 
-Two illustrated iPhone Home Screen widgets, **Sky Clock** and **Living Weather**, where a living landscape sits behind your time and your weather. The sky follows the real sun where you are, so both widgets change colour through the day: pink dawn, bright blue day, golden hour, magenta sunset, violet dusk, and a starry night with the moon in its real phase.
+Eight iPhone Home Screen widgets, each in its own art style: illustrated scenes, a split-flap departure board, a garment on a hanger, a salary bar, a crimson Bangalore skyline, 8-bit pixel art and a Bauhaus poster. Built with Claude's iPhone widget builder. They run as widgets of the Claude iOS app (iOS 26.4 or later), in every Home Screen size, with taps, animations and transitions.
 
-![Sky Clock and Living Weather](screenshots/hero.png)
+![All 8 widgets](screenshots/showcase/all-widgets.png)
 
-| At sunset | At night | Large size |
+| Widget | What it does | Style |
 | --- | --- | --- |
-| ![Home Screen at sunset](screenshots/home-sunset.png) | ![Home Screen at night](screenshots/home-night.png) | ![Home Screen with a large widget](screenshots/home-large.png) |
-
-The two medium widgets are mirror images of each other: the clock puts its words on the left 40% and the scene on the right 60%, and the weather does the opposite.
-
-Built with Claude's iPhone widget builder. They run as widgets of the Claude iOS app (iOS 26.4 or later).
-
-## Sky Clock
-
-![A day of the Sky Clock](screenshots/sky-clock-day.png)
-
-- Large live time, the date, a part-of-day word (Dawn, Morning, Golden hour, Sunset, Dusk, Evening…) and the next sunrise or sunset.
-- The sky blends through 8 colour moods tied to your local sunrise and sunset, worked out on the phone from your location.
-- **Large:** a strip with the colours of the whole day and now marked, plus sunrise, sunset and hours of daylight.
-- **Extra large:** the moon now and its next 3 main phases with dates.
-- **Lock Screen:** the next sunrise or sunset and the moon's phase.
-- No network calls. The location (rounded to about 1 km) never leaves the phone.
+| [Living Weather](#living-weather) | The weather as a living scene, hour by hour for 3 days | Illustrated scene, black and neon orange |
+| [Sky Clock](#sky-clock) | The time over a sky that follows the real sun | Illustrated scene, black and sunflower gold |
+| [Contest Radar](#contest-radar) | Next Codeforces, LeetCode, AtCoder and CodeChef contests | Split-flap departure board, black and magenta |
+| [Air & Wear](#air--wear) | What to wear for the weather and the air | Neon garment on a hanger, black and green |
+| [Money Month](#money-month) | Spend, save and what is left, this month and today | Salary bar and piggy bank, black and violet |
+| [Office Steps](#office-steps) | Tap in at the office: Day 1, Day 2, Day 3... | Crimson Bangalore skyline with footprints |
+| [Commit Quest](#commit-quest) | Your GitHub contribution graph | 8-bit pixel game, blue sky and green hills |
+| [Solve Poster](#solve-poster) | LeetCode solved by difficulty and your submissions | Bauhaus poster on deep yellow |
 
 ## Living Weather
 
-![Living Weather in 8 kinds of weather](screenshots/living-weather-moods.png)
+![Living Weather](screenshots/showcase/living-weather.png)
 
-- Current weather from [Open-Meteo](https://open-meteo.com) (no API key), drawn as a scene: sun, moon, clouds, a low cloud deck, rain veils, rain, snow, fog banks, hail, lightning in storms, a rainbow after showers, and wind that bends the palms and raises whitecaps.
-- Tap the arrows to move through the hours of the next 3 days. A reset button brings it back to now.
-- **Large:** the day's temperature by hour as bars, with the shown hour marked.
-- **Extra large:** 3 day cards you can tap.
-- **Lock Screen:** temperature gauge, conditions, high and low.
+- Current weather from [Open-Meteo](https://open-meteo.com) (no API key), drawn as a scene: sun, moon, clouds, rain, snow, fog, lightning and wind.
+- Tap the arrows to move through the hours of the next 3 days; a reset button brings it back to now.
+- Large: the day's temperature by hour as bars. Extra large: 3 day cards you can tap.
 
-## Every size
+## Sky Clock
 
-![Small widgets](screenshots/small-sizes.png)
+![Sky Clock](screenshots/showcase/sky-clock.png)
 
-![Large widgets](screenshots/large-sizes.png)
+- Live time, the date, a part-of-day word and the next sunrise or sunset.
+- The sky changes with your local sunrise and sunset, worked out on the phone. No network calls.
+- Large: the colours of the whole day with now marked. Extra large: the moon now and its next phases.
 
-![Extra large widgets](screenshots/extra-large-sizes.png)
+## Contest Radar
 
-## Four scenes
+![Contest Radar](screenshots/showcase/contest-radar.png)
 
-Seaside (lighthouse, sailing boat, huts and palms), Mountain lake (snowy peaks, reflections, canoe, cabin with smoke), City (skyline with lit windows, a suspension bridge, the bay) and Countryside (fields, barn and silo, an oak, grazing sheep). By default each day gets a new one. You can also pick one under Scene in Edit Widget.
+- The next contest on a split-flap countdown, then the ones after it, from the Codeforces, LeetCode, AtCoder and CodeChef public lists.
+- A week strip of contest days and the LeetCode daily problem.
 
-Everything is drawn with vector paths in code. There are no image files.
+![Contest Radar on iPad](screenshots/showcase/contest-radar-ipad.png)
+
+## Air & Wear
+
+![Air & Wear](screenshots/showcase/air-wear.png)
+
+- A tee, long sleeve, sweater, jacket or coat on a hanger, picked from the feels-like temperature, rain and wind ([Open-Meteo](https://open-meteo.com)).
+- Air quality as haze bands, with advice such as "Take a mask". Extra large adds 12 hours of air quality.
+
+## Money Month
+
+![Money Month](screenshots/showcase/money-month.png)
+
+- Set your monthly budget once. One bar shows what you spent, what you saved and what is free, with a marker where spending should be by today.
+- Tap "Spent" or "Save": the allowance for today, the bar and the burn-down chart move. Undo is one tap away.
+- All data stays on the phone.
+
+![Money Month before and after taps](screenshots/showcase/money-month-tap.png)
+
+## Office Steps
+
+![Office Steps](screenshots/showcase/office-steps.png)
+
+- Every day you tap Check in counts on: Day 1, Day 2, Day 3 at the new job.
+- This week's 7 footprints walk to the office tower, whose windows light up when you are in. The sky changes with the hour.
+- Large: streak, this week and this month. Extra large: a month of office days.
+
+![Office Steps before and after a tap](screenshots/showcase/office-steps-tap.png)
+
+![Office Steps on iPad](screenshots/showcase/office-steps-ipad.png)
+
+## Commit Quest
+
+![Commit Quest](screenshots/showcase/commit-quest.png)
+
+- Your GitHub contribution graph as an 8-bit level, the year's total in chunky pixel digits, a robot that smiles once you contributed today, and a coin for each of today's contributions.
+- Streak, today and best day. Extra large shows the full year. Set any GitHub username in Edit Widget.
+- Data from the free [GitHub contributions API](https://github.com/grubersjoe/github-contributions-api).
+
+![Commit Quest on iPad](screenshots/showcase/commit-quest-ipad.png)
+
+## Solve Poster
+
+![Solve Poster](screenshots/showcase/solve-poster.png)
+
+- Problems solved, with a blue circle, a red square and a black half-disc sized by Easy, Medium and Hard.
+- Your submission graph as dots, your streak, and a strip with today's daily problem that opens it.
+- Set any LeetCode username in Edit Widget, yours or a friend's.
+
+![Solve Poster light and dark](screenshots/showcase/solve-poster-dark.png)
+
+![Solve Poster on iPad](screenshots/showcase/solve-poster-ipad.png)
 
 <details>
-<summary>All 16 medium pictures</summary>
+<summary>The first, colourful version of Sky Clock and Living Weather</summary>
+
+![Sky Clock and Living Weather](screenshots/hero.png)
 
 | Sky Clock | Living Weather |
 | --- | --- |
 | ![](screenshots/medium/blue-seaside-clock.png) | ![](screenshots/medium/fog-seaside-weather.png) |
-| ![](screenshots/medium/dawn-country-clock.png) | ![](screenshots/medium/snow-lake-weather.png) |
-| ![](screenshots/medium/morning-lake-clock.png) | ![](screenshots/medium/showers-lake-weather.png) |
-| ![](screenshots/medium/day-city-clock.png) | ![](screenshots/medium/rain-city-weather.png) |
 | ![](screenshots/medium/golden-seaside-clock.png) | ![](screenshots/medium/storm-country-weather.png) |
 | ![](screenshots/medium/sunset-lake-clock.png) | ![](screenshots/medium/golden-country-weather.png) |
-| ![](screenshots/medium/dusk-country-clock.png) | ![](screenshots/medium/dusk-city-weather.png) |
 | ![](screenshots/medium/night-city-clock.png) | ![](screenshots/medium/night-seaside-weather.png) |
 
 </details>
 
-The pictures use sample places, times and weather, rendered from the widget code as the app lays it out.
+The pictures use sample places, times and data, rendered from the widget code as the app lays it out.
 
 ## Files
 
 ```
-sky-clock/widget.js         the widget's code
-sky-clock/widget.json       its name, look and permissions
-living-weather/widget.js
-living-weather/widget.json
-screenshots/                pictures of the widgets
+<widget>/widget.js      the widget's code
+<widget>/widget.json    its name, look and permissions
+screenshots/showcase/   pictures of every size
 ```
 
 ## How it works
 
-`widget.js` is plain JavaScript for the Claude app's widget runtime. `render()` returns a tree of SwiftUI-style nodes (`VStack`, `Text`, `Path`, `Capsule`…) that the app draws with WidgetKit. Timeline entries keep the sky moving between refreshes: every 20 minutes for the clock, every hour for the weather. The live time is drawn by iOS itself, so it is always exact.
-
-- Sunrise and sunset: the formulas used by [SunCalc](https://github.com/mourner/suncalc).
-- Moon phases: Jean Meeus, *Astronomical Algorithms*, chapter 49.
-- Weather data: [Open-Meteo](https://open-meteo.com).
-
-To use them, open a chat in the Claude iPhone app and ask Claude to make a Home Screen widget from this code.
+`widget.js` is plain JavaScript for the Claude app's widget runtime. `render()` returns a tree of SwiftUI-style nodes (`VStack`, `Text`, `Path`, `Dots`…) that the app draws with WidgetKit. Taps run actions that change the widget's saved state, and timeline entries keep it moving between refreshes. Everything is drawn in code: there are no image files in the widgets. None of them needs an API key.

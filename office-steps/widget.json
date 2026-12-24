@@ -1,0 +1,27 @@
+{
+ "skill": "e73a1e9e.6e7460ee",
+ "harness": "1.1",
+ "name": "Office Steps",
+ "prompt": "Office check-in: each office day counts as Day 1, Day 2, Day 3, with this week's footprints walking to a lit office tower.",
+ "look": {
+  "level": 4,
+  "style": "Footprints to the tower",
+  "idea": "Which Broadridge day this is, and this week's steps",
+  "hero": "Day N at Broadridge",
+  "archetype": "picture",
+  "palette": "crimson Bangalore sky by the hour as a mesh gradient, paper-cut skyline in deep reds, cream footprints and lit windows",
+  "type": "rounded"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 180
+  }
+ ],
+ "input": true
+}

@@ -1,0 +1,34 @@
+{
+ "skill": "e73a1e9e.f5ecb043",
+ "harness": "1.1",
+ "name": "Solve Poster",
+ "prompt": "LeetCode solved by difficulty as a Bauhaus poster, the submission graph as dots and today's daily problem.",
+ "look": {
+  "level": 4,
+  "style": "Bauhaus solve poster",
+  "idea": "Problems solved, by difficulty, and the submission graph",
+  "hero": "Problems solved",
+  "archetype": "dots",
+  "palette": "Bauhaus on deep yellow: blue circle, red square, black triangle, black ink; warm black in dark mode",
+  "type": "default, heavy numerals"
+ },
+ "hosts": [
+  "leetcode.com"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "input": true,
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 60
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

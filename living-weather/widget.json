@@ -1,15 +1,15 @@
 {
- "skill": "e73a1e9e.64b96788",
+ "skill": "e73a1e9e.3438df15",
  "harness": "1.1",
  "name": "Living Weather",
- "prompt": "Beautiful, premium home screen weather widget that does a terrific job for me: a lively, real-looking scene whose sky, light, colors and weather change with the hour and the current weather, day and night (rain, sun, moon, clouds, and more weather conditions), with fluid changes, animations and transitions; more realistic, real-life sceneries in more styles and pictures; tap through the hours of the day and the dates",
+ "prompt": "The weather as a living illustrated scene in black and neon orange; tap through the hours of the next 3 days.",
  "look": {
   "level": 4,
   "style": "Living landscapes",
   "idea": "The weather here, drawn as a living landscape",
   "hero": "The temperature over the scene's sky",
   "archetype": "picture",
-  "palette": "a detailed flat illustration (seaside, mountain lake, city or countryside) whose gradient sky, water and land follow the part of the day (blue day, golden, dusk, dawn, navy night), hazed with distance, greyed by clouds, rain and fog, white with snow, white ink, a warm sun",
+  "palette": "black and neon orange: the weather scene drawn in shades of orange on near-black, a bright orange sun or moon, warm white text, the same in both modes",
   "type": "default"
  },
  "hosts": [

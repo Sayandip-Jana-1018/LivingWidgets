@@ -109,8 +109,13 @@ const vivid = (c, k = 1.3) => { const [h, s, l] = hslOf(c); return s < 0.06 ? c 
 const VIVID = p => Object.fromEntries(Object.entries(p).map(([key, c]) => [key, key === "ink" ? c : vivid(c)]));
 const deep = (c, turn = 0) => { const [h0, s0, l0] = hslOf(c), h = (h0 + turn + 360) % 360, s = s0 < 0.06 ? s0 : Math.min(1, s0 * 1.2 + 0.1); let l = Math.max(l0, 0.2), o = fromHsl(h, s, l);
   while (l > 0.04 && lumOf(o) > 0.1) { l -= 0.02; o = fromHsl(h, s, l); } return o; };   // rich and dark, so that white words read on it
-const glow = c => { const h = hslOf(c)[0]; return { linear: [deep(c), deep(c, clamp(((290 - h + 540) % 360) - 180, -50, 50))], from: "top", to: "bottom" }; };
-for (const key in MOODS) MOODS[key] = VIVID(MOODS[key]);
+const glow = c => ({ linear: [c, mix(c, "#000000", 0.5)], from: "top", to: "bottom" });   // black panels: the tone of the scene's sky, falling to black
+// BLACK AND ONE BRIGHT COLOUR: each tone of the scene becomes a shade of ACCENT by its lightness, on near-black; the sky and the ground of the words go to black.
+const ACCENT = "#FFC83D", BASE = "#060505", LIGHT = "#FFF1C2", SKYKEYS = new Set(["top", "mid", "low", "ground", "bar", "dark"]), GAIN = { sun: 1, glint: 1, win: 1, cloud: 0.62, shade: 0.5 };
+const DUO = p => Object.fromEntries(Object.entries(p).map(([key, c]) => { if (key === "ink") return [key, "#FFF8EC"]; const L = Math.sqrt(lumOf(c));
+  if (SKYKEYS.has(key)) return [key, mix(BASE, ACCENT, Math.min(0.09, L * 0.11))];
+  const t = 0.05 + Math.min(1, L ** 1.3) * (GAIN[key] ?? 0.78) * 0.95; return [key, t <= 0.85 ? mix(BASE, ACCENT, t / 0.85) : mix(ACCENT, LIGHT, (t - 0.85) / 0.15 * 0.5)]; }));
+for (const key in MOODS) MOODS[key] = DUO(MOODS[key]);
 const anchorsOf = (rise, set) => [[rise - 100 * MIN, "night"], [rise - 50 * MIN, "blue"], [rise + 5 * MIN, "dawn"], [rise + 80 * MIN, "morning"], [(rise + set) / 2, "day"], [set - 70 * MIN, "golden"], [set - 5 * MIN, "sunset"], [set + 35 * MIN, "dusk"], [set + 100 * MIN, "night"]];
 const moodOf = (t, rise, set) => { const A = anchorsOf(rise, set); if (t <= A[0][0] || t >= A[8][0]) return { ...MOODS.night }; let n = 0; while (A[n + 1][0] <= t) n++;
   const u = (t - A[n][0]) / (A[n + 1][0] - A[n][0]), a = MOODS[A[n][1]], b = MOODS[A[n + 1][1]]; return Object.fromEntries(KEYS.map(key => [key, mix(a[key], b[key], u)])); };
@@ -305,9 +310,9 @@ widget = {
     const TH = 104, top = VStack({ align: "leading", spacing: 0, padding: { top: 20, horizontal: 20 }, height: TH, maxWidth: "infinity", frameAlign: "topLeading", background: P.top },
       HStack({ spacing: 12, maxWidth: "infinity" }, second(fmt(v.now, { weekday: "long", month: "short", day: "numeric" }), 15, LEFT), v.city ? second(v.city, 15, { minScale: 0.8 }) : null),
       HStack({ align: "bottom", spacing: 12, maxWidth: "infinity" }, clock({ fixedSize: true, minScale: 1 }), Spacer({ minLength: 0 }), t(v.part, 15, "semibold", { color: P.sun, padding: { bottom: 10 } })));
-    const bw = W - 40, cols = Array.from({ length: 25 }, (_, h) => moodOf(v.mid + h * 36e5, v.rise, v.set).mid), x = clamp(v.since / DAY) * bw;
+    const bw = W - 40, cols = Array.from({ length: 25 }, (_, h) => moodOf(v.mid + h * 36e5, v.rise, v.set).cloud), x = clamp(v.since / DAY) * bw;
     const strip = ZStack({ align: "leading", frameAlign: "leading", width: bw, height: 18, label: "The colours of the day, now marked" }, Capsule({ fill: { linear: cols, from: "leading", to: "trailing" }, width: bw, height: 10 }),
-      Circle({ fill: deep(P.ground), width: 18, height: 18, offset: { x: x - 9 } }), Circle({ fill: P.ink, width: 12, height: 12, offset: { x: x - 6 } }));
+      Circle({ fill: BASE, width: 18, height: 18, offset: { x: x - 9 } }), Circle({ fill: P.ink, width: 12, height: 12, offset: { x: x - 6 } }));
     const axis = ZStack({ align: "topLeading", frameAlign: "topLeading", width: bw, height: 16 }, (is12 ? ["12 AM", "6 AM", "Noon", "6 PM"] : ["00:00", "06:00", "12:00", "18:00"]).map((s, n) => second(s, 13, { color: P.ink + "A0", fixedSize: true, offset: { x: n * bw / 4 } })));
     const len = v.day.set - v.day.rise, fact = (label, value) => VStack({ align: "leading", spacing: 2, maxWidth: "infinity" }, second(label, 13), t(value, 15, "semibold", { monospacedDigit: true, minScale: 0.8 }));
     const facts = HStack({ spacing: 8, maxWidth: "infinity", padding: { top: 12 } }, fact("Sunrise", v.known ? at(v.day.rise) : "-"), fact("Sunset", v.known ? at(v.day.set) : "-"), fact("Daylight", v.known ? Math.floor(len / 36e5) + "h " + Math.round(len % 36e5 / MIN) + "m" : "-"));

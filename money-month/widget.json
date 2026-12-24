@@ -1,0 +1,27 @@
+{
+ "skill": "e73a1e9e.c779adf1",
+ "harness": "1.1",
+ "name": "Money Month",
+ "prompt": "A monthly budget: spend, save, what is left today and this month, on one salary bar.",
+ "look": {
+  "level": 4,
+  "style": "Salary bar",
+  "idea": "How much I can still spend, and what I saved",
+  "hero": "What is left to spend this month, beside a violet piggy bank",
+  "archetype": "level",
+  "palette": "black and electric violet: a black ground, a salary bar of violet spent, lavender saved and dark free, a violet duotone piggy bank, violet buttons, lavender text",
+  "type": "rounded"
+ },
+ "hosts": [],
+ "location": false,
+ "input": true,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

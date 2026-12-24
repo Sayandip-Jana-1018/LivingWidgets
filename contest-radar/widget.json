@@ -1,0 +1,41 @@
+{
+ "skill": "e73a1e9e.e264b70d",
+ "harness": "1.1",
+ "name": "Contest Radar",
+ "prompt": "Upcoming Codeforces, LeetCode, AtCoder and CodeChef contests on a split-flap departure board, plus the LeetCode daily problem.",
+ "look": {
+  "level": 3,
+  "style": "Departure board",
+  "idea": "Which coding contest starts next, and in how long",
+  "hero": "The live countdown to the next contest",
+  "archetype": "color-coded list",
+  "palette": "black and hot magenta: a near-black board, a dark berry ticket, hot-pink split-flap digits and times, a red Live, a coloured tag for each platform (violet Codeforces, orange LeetCode, cream AtCoder, coral CodeChef), no blue, the same in both modes",
+  "type": "rounded"
+ },
+ "hosts": [
+  "codeforces.com",
+  "leetcode.com",
+  "atcoder.jp",
+  "www.codechef.com"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": "second"
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 60
+  },
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 180
+  }
+ ]
+}
