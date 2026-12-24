@@ -1,0 +1,35 @@
+{
+ "skill": "e73a1e9e.3fe22022",
+ "harness": "1.1",
+ "name": "Maa Line",
+ "prompt": "Maa Line: staying in touch with Maa back home while I live in Bangalore. Days since I last talked to her, a Talked button to log today's call, a button that opens a WhatsApp chat with her, the last 7 days of calls, and the weather in her town so I have something to talk about. A beautiful, creative design in its own art style; the medium size matters most.",
+ "look": {
+  "level": 3,
+  "style": "Alpana Floor",
+  "idea": "How long since I talked to Maa",
+  "hero": "Days since the last talk",
+  "archetype": "number",
+  "palette": "white rice-paste alpana on a red-oxide floor with a turmeric button",
+  "type": "rounded, the days bold"
+ },
+ "hosts": [
+  "geocoding-api.open-meteo.com",
+  "api.open-meteo.com"
+ ],
+ "location": false,
+ "settings": [],
+ "input": true,
+ "connector": null,
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 60
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

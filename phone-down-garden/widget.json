@@ -1,0 +1,27 @@
+{
+ "skill": "e73a1e9e.23e1bc63",
+ "harness": "1.1",
+ "name": "Phone-Down Garden",
+ "prompt": "Phone-Down Garden: time with my phone put down grows a garden. A Put down / Picked up button with a live timer while it is down, today's phone-down time against a daily goal, and a plant for each session that blooms after a full focus length. A beautiful, creative design in its own art style; the medium size matters most.",
+ "look": {
+  "level": 4,
+  "style": "Matisse Cut-outs",
+  "idea": "How long my phone has been down today",
+  "hero": "Today's phone-down time, or the live timer",
+  "archetype": "chart",
+  "palette": "Matisse green paper leaves and a tangerine blossom on a bubblegum ground",
+  "type": "rounded, the time bold"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "input": true,
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

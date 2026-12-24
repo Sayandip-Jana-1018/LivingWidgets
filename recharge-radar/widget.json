@@ -1,0 +1,19 @@
+{"skill": "e73a1e9e.f9a2d0f0", "harness": "1.1", 
+ "name": "Recharge Radar",
+ "prompt": "Recharge Radar: my prepaid mobile plan as a beautiful, creative widget. Days left until the plan ends, the end date, the plan price and length, a Recharged button, and a way to open the operator's recharge page. The medium size matters most.",
+ "look": {
+  "level": 3,
+  "style": "Scratch Coupon",
+  "idea": "How many days until I must recharge",
+  "hero": "Days left in a scratched-open silver panel",
+  "archetype": "number",
+  "palette": "coral coupon and peach stub with a silver scratch panel on an emerald sunburst that turns brick red near the end",
+  "type": "default, the days bold"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "input": true,
+ "connector": null,
+ "updates": [{"kind": "clock", "origin": "inferred", "every": 1440}]
+}

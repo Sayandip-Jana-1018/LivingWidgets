@@ -1,0 +1,26 @@
+{
+ "skill": "e73a1e9e.bc2eecfd",
+ "harness": "1.1",
+ "name": "Kannada Bite",
+ "prompt": "Kannada Bite: one useful Kannada phrase a day for my life in Bangalore, with how to say it and what it means; a beautiful, aesthetic, innovative design in its own art style with a lively deep colour, best in the medium size",
+ "look": {
+  "level": 4,
+  "style": "Channapatna Stacker",
+  "idea": "Today's Kannada phrase, and this week's learning",
+  "hero": "The Kannada phrase, its sound and meaning",
+  "archetype": "headline",
+  "palette": "deep turmeric ground, dark umber ink, Channapatna lacquer red, green, blue, purple rings",
+  "type": "rounded, phrase bold"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

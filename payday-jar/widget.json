@@ -1,0 +1,26 @@
+{
+ "skill": "e73a1e9e.29139a92",
+ "harness": "1.1",
+ "name": "Payday Jar",
+ "prompt": "Payday Jar: count down to my payday as a jar that fills day by day, with no-spend days marked; a beautiful, aesthetic, innovative design in its own art style with a lively deep colour, best in the medium size",
+ "look": {
+  "level": 4,
+  "style": "Riso Coin Jar",
+  "idea": "Days to payday, and the no-spend days saved",
+  "hero": "Days left to payday",
+  "archetype": "dots",
+  "palette": "deep cobalt paper, sunflower gold coins, coral pink lid, cream coins",
+  "type": "rounded, bold hero"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

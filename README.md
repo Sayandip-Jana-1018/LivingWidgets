@@ -1,8 +1,10 @@
 # Living Widgets
 
-Eight iPhone Home Screen widgets, each in its own art style: illustrated scenes, a split-flap departure board, a garment on a hanger, a salary bar, a crimson Bangalore skyline, 8-bit pixel art and a Bauhaus poster. Built with Claude's iPhone widget builder. They run as widgets of the Claude iOS app (iOS 26.4 or later), in every Home Screen size, with taps, animations and transitions.
+Thirteen iPhone Home Screen widgets, each in its own art style: illustrated scenes, a split-flap departure board, a garment on a hanger, a salary bar, a crimson Bangalore skyline, 8-bit pixel art, a Bauhaus poster, a scratch-card coupon, a Bengali alpana, Matisse paper cut-outs, a risograph coin jar and a Channapatna lacquer toy. Built with Claude's iPhone widget builder. They run as widgets of the Claude iOS app (iOS 26.4 or later), in every Home Screen size, with taps, animations and transitions.
 
 ![All 8 widgets](screenshots/showcase/all-widgets.png)
+
+![5 more widgets](screenshots/showcase/five-new-widgets.png)
 
 | Widget | What it does | Style |
 | --- | --- | --- |
@@ -14,6 +16,11 @@ Eight iPhone Home Screen widgets, each in its own art style: illustrated scenes,
 | [Office Steps](#office-steps) | Tap in at the office: Day 1, Day 2, Day 3... | Crimson Bangalore skyline with footprints |
 | [Commit Quest](#commit-quest) | Your GitHub contribution graph | 8-bit pixel game, blue sky and green hills |
 | [Solve Poster](#solve-poster) | LeetCode solved by difficulty and your submissions | Bauhaus poster on deep yellow |
+| [Recharge Radar](#recharge-radar) | Days left on your prepaid mobile plan | Scratch-card coupon on an emerald sunburst |
+| [Maa Line](#maa-line) | Days since you last called home, and the weather there | Alpana lotus on a red-oxide floor |
+| [Phone-Down Garden](#phone-down-garden) | Time with the phone put down, against a daily goal | Matisse paper cut-outs on bubblegum pink |
+| [Payday Jar](#payday-jar) | Days to payday, and your no-spend days | Risograph coin jar on deep cobalt |
+| [Kannada Bite](#kannada-bite) | One everyday Kannada phrase a day | Channapatna ring-stacker toy on turmeric |
 
 ## Living Weather
 
@@ -90,6 +97,53 @@ Eight iPhone Home Screen widgets, each in its own art style: illustrated scenes,
 ![Solve Poster light and dark](screenshots/showcase/solve-poster-dark.png)
 
 ![Solve Poster on iPad](screenshots/showcase/solve-poster-ipad.png)
+
+## Recharge Radar
+
+![Recharge Radar](screenshots/showcase/recharge-radar.png)
+
+- A scratch-card coupon shows the days left on your prepaid plan, its end date, price and length; it turns red in the last 3 days.
+- Tap Recharged and the next end date stacks on; undo is one tap away. A button opens your operator's recharge page.
+- Large: your next recharge dates. Extra large: a year on the plan, with its cost.
+
+## Maa Line
+
+![Maa Line](screenshots/showcase/maa-line.png)
+
+- A Bengali alpana lotus with a petal for each of the last 7 days: white when you talked, dashed turmeric when you did not.
+- Tap Talked to log today's call. Add a WhatsApp number in Edit Widget for a button that opens the chat.
+- The weather in the town back home ([Open-Meteo](https://open-meteo.com)), so there is always something to talk about. Large: a month of calls and your streaks. Extra large: a 3-day forecast.
+
+![Maa Line on iPad](screenshots/showcase/maa-line-ipad.png)
+
+## Phone-Down Garden
+
+![Phone-Down Garden](screenshots/showcase/phone-down-garden.png)
+
+- Tap Put down: a live timer runs while a lime leaf grows. Each session adds a Matisse cut-out leaf to today's bunch, and a full focus length earns a tangerine flower.
+- Today's total against your daily goal, this week as bars, and a goal ring in extra large. Set the focus length and goal in Edit Widget.
+
+![Phone-Down Garden light and dark](screenshots/showcase/phone-down-garden-dark.png)
+
+## Payday Jar
+
+![Payday Jar](screenshots/showcase/payday-jar.png)
+
+- A coin jar with one coin per day of the pay cycle, full on payday: cream for a day gone, pink for today, faint for days to come.
+- Tap No-spend day to turn today's coin gold. The lid counts them.
+- Choose when pay comes in Edit Widget: the last working day, the last day of the month or a fixed date. Large: the next paydays. Extra large: no-spend days by pay cycle. No amounts anywhere.
+
+![Payday Jar on iPad](screenshots/showcase/payday-jar-ipad.png)
+
+## Kannada Bite
+
+![Kannada Bite](screenshots/showcase/kannada-bite.png)
+
+- One everyday Kannada phrase a day for life in Bangalore: the Kannada script, how to say it and what it means.
+- Tap Got it and this week's ring on the Channapatna stacker lights up in lacquer colours; Next gives you another phrase.
+- Pick a topic in Edit Widget: basics, getting around, or food and shops. Large: the coming days' phrases. Extra large: what you have learned by topic.
+
+![Kannada Bite on iPad](screenshots/showcase/kannada-bite-ipad.png)
 
 <details>
 <summary>The first, colourful version of Sky Clock and Living Weather</summary>
